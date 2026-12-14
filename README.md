@@ -1,69 +1,77 @@
 # Scoville Plan Viewer
 
-Long work leaves its decisions and progress in more than one project. Scoville
-Plan Viewer reads those local records and shows what is current, finished or
-still open. The application has its own builds and updates, separate from the
-Scoville Plan Skill.
+Which Step did you finish last week? Why did you decide against the other
+approach? Scoville Plan Viewer lets you look that up across your local
+projects without opening each repository and searching through the files.
 
 ## How it works
 
-- Add project folders containing `PROJECT_INDEX.md`, `docs/plans` and `docs/decisions`.
-- Browse Plans, Step progress and current or superseded Decisions.
-- Refresh the displayed records automatically while the application is active.
+Add a project folder that contains `PROJECT_INDEX.md`, `docs/plans` and
+`docs/decisions`. Select a Plan to see where you left off and which Steps
+are still open. You can read the current Decisions and the ones they replaced.
+While the Viewer is active, it refreshes the records automatically.
 
 ## What it enforces
 
-- Projects are read-only. Removing an entry from the Viewer leaves its files alone.
-- Release downloads come from four platform builds and include SHA-256 checksums.
+The Viewer only reads your projects. Removing one from the list leaves
+the project and all its files where they are. The Viewer can't edit a Plan
+or start an agent.
 
 ## How it was developed
 
-The Viewer grew alongside Scoville Plan to make repository records easier to
-read across sessions. It now lives here so application builds can evolve without
-turning every Skill correction into an installer release. Scoville measures
-chili heat; the Viewer makes the resulting paperwork easier to digest.
+I worked on the Viewer and the Plan Skill together. I now keep them in
+separate repositories so that a change to the Skill doesn't mean another
+installer for you. Scoville measures chili heat. The Viewer makes the resulting
+paperwork a little easier to digest.
 
 ## Compatibility
 
-Reads Scoville Plan `format_version: 1` records, including explicit Step progress.
-Builds target Windows x64, Linux x64, macOS Apple Silicon and macOS Intel.
+The Viewer reads Scoville Plan records with `format_version: 1`, including
+progress on individual Steps. Builds are available for Windows x64, Linux x64 and Macs
+with Apple Silicon or Intel processors.
 
 ## Install
 
-Download the application or installer for your platform from
-[the latest release](https://github.com/benjaminstelzer/scoville-plan-viewer/releases/latest).
-Windows provides a portable EXE, MSI and setup EXE. Linux provides a portable
-binary, AppImage, DEB and RPM. Each macOS architecture has a zipped app and DMG.
-Use `SHA256SUMS.txt` to check the downloaded file.
+Choose a download from the [latest release](https://github.com/benjaminstelzer/scoville-plan-viewer/releases/latest).
+
+| Platform | Downloads |
+| --- | --- |
+| Windows x64 | Portable EXE, MSI or setup EXE |
+| Linux x64 | Portable binary, AppImage, DEB or RPM |
+| macOS | Zipped app or DMG for Apple Silicon or Intel |
+
+Check your download against `SHA256SUMS.txt`. If you're updating the
+Viewer, keep your existing `scoville-plan-viewer.xml`. That's your list
+of projects.
 
 ## Configuration
 
-Portable copies store `scoville-plan-viewer.xml` beside the executable or macOS
-app bundle. An AppImage uses its outer location. An installation in a read-only
-system folder stores that list in the platform user configuration directory.
-Keep your existing XML file when replacing the application.
+A portable copy saves the XML file next to the executable or the macOS
+app bundle. For an AppImage, look next to the AppImage file itself.
+If you install the Viewer in a read-only system folder, it saves the
+list in your user configuration directory instead.
 
 ## Limitations
 
-Platform signing and notarization are not included. Successful builds do not
-establish runtime behavior on every supported operating system.
+The downloads are unsigned and the macOS apps aren't notarized.
+A successful build alone doesn't tell you how the application behaves
+on each operating system.
 
 ## How to use
 
-Open the Viewer, add a project folder and select a Plan. Its current point,
-remaining Steps and Decisions come from the repository records. The Viewer
-does not dispatch agents or edit Plans.
+Open the Viewer and add a project folder. Choose a Plan to see the
+current Step, then open a Decision to read why the team chose that approach.
 
 ## Related projects
 
 - [Scoville Plan Skill](https://github.com/benjaminstelzer/scoville-plan)
 - [Scoville Suite](https://github.com/benjaminstelzer/scoville-suite)
-- [Scoville Suite for Codex](https://github.com/benjaminstelzer/scoville-suite-for-codex)
+- [Scoville Suite for Codex Mainloop](https://github.com/benjaminstelzer/scoville-suite-for-codex-mainloop)
 
 ## Developer links
 
-See [the build and release guide](development/README.md). Future native builds
-use this repository's `Plan Viewer` GitHub Actions workflow.
+The [build and release guide](development/README.md) explains how to check
+the frontend locally and build the native applications with GitHub Actions.
 
 ## License
 
